@@ -196,12 +196,36 @@
         body.dark .sheet-diagram { background: #1e293b; border-color: #f5c542; }
         body.dark .sheet-piece { border-color: #f5c542; color: #0f172a; }
         @media (max-width: 600px) { .bar-summary .big-line { font-size: 20px; } }
+
+        /* Separate calculator boxes */
+        .calc-card { max-width: 760px; margin: 30px auto; padding: 8px 22px 30px; background: #ffffff; border: 2px solid #c9deee; border-top: 8px solid #1466a8; border-radius: 20px; box-shadow: 0 8px 24px rgba(11,61,102,.16); box-sizing: border-box; }
+        .calc-card h2 { margin: 18px auto 20px; padding: 14px 16px; background: linear-gradient(135deg, #0b3d66, #1466a8); color: #ffffff; border-radius: 14px; font-size: 26px; line-height: 1.35; }
+        .calc-card h2::before { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 10px; border-radius: 50%; background: #f5c542; color: #0b3d66; font-size: 22px; font-weight: 800; vertical-align: middle; }
+        .calc-card-1 h2::before { content: "1"; }
+        .calc-card-2 { border-top-color: #f5c542; }
+        .calc-card-2 h2::before { content: "2"; }
+        .calc-card-3 { border-top-color: #25d366; }
+        .calc-card-3 h2::before { content: "3"; }
+        .calc-card input, .calc-card select { max-width: 92%; box-sizing: border-box; }
+        .calc-card .calc-result { margin-top: 16px; }
+        body.dark .calc-card { background: #1e293b; color: #e2e8f0; border-color: #334155; box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+        body.dark .calc-card-1 { border-top-color: #38bdf8; }
+        body.dark .calc-card-2 { border-top-color: #f5c542; }
+        body.dark .calc-card-3 { border-top-color: #25d366; }
+        body.dark .calc-card h2 { background: linear-gradient(135deg, #0f172a, #0b3d66); color: #f5c542; border: 1px solid #334155; }
+        @media (max-width: 600px) {
+            .calc-card { margin: 22px 10px; padding: 6px 12px 24px; border-radius: 16px; }
+            .calc-card h2 { font-size: 21px; padding: 12px 10px; }
+            .calc-card h2::before { width: 32px; height: 32px; font-size: 18px; margin-right: 7px; }
+            .calc-card .cut-row input, .calc-card .sheet-row input { width: 120px; max-width: 42vw; }
+        }
         </style>
     </head>
 <body>
     <p class="menu"><a href="index.html">Home</a> | <a href="services.html">Services</a> | <a href="catalog.html">Catalog</a> | <a href="calculators.html">Calculators</a> | <a href="index.html#contact">Contact</a> | <button id="langBtn" onclick="changeLang()">বাংলা</button> <button id="darkBtn" onclick="toggleDark()" title="Dark mode">🌙</button></p>
     <h1>Calculators</h1>
     <p><b>MASUD Aluminium &amp; Glass</b> — Quality, Design &amp; Trust</p>
+<section class="calc-card calc-card-1">
 <h2 id="barSection">Aluminium Bar Cutting Calculator</h2>
 <p>Bar length (mm):</p>
 <input type="number" id="bar" placeholder="e.g. 6000">
@@ -220,6 +244,8 @@
 <button onclick="barCalc()">Calculate</button>
 <div id="barResult" class="calc-result"></div>
 <button class="wa-send" id="barWaBtn" style="display:none" onclick="sendCalcWhatsApp('bar')">Send result on WhatsApp</button>
+</section>
+<section class="calc-card calc-card-2">
 <h2 id="calculator">Glass Price &amp; Weight Calculator</h2>
 <p>Width (mm):</p>
 <input type="number" id="width" placeholder="e.g. 1000">
@@ -240,6 +266,8 @@
 <button onclick="calculate()">Calculate</button>
 <div id="result" class="calc-result"></div>
 <button class="wa-send" id="glassWaBtn" style="display:none" onclick="sendCalcWhatsApp('glass')">Send result on WhatsApp</button>
+</section>
+<section class="calc-card calc-card-3">
 <h2 id="sheetSection">Glass Sheet Cutting Calculator</h2>
 <p>Sheet width (mm):</p>
 <input type="number" id="sheetW" value="3210">
@@ -256,6 +284,7 @@
 <button onclick="sheetCalc()">Calculate</button>
 <div id="sheetResult" class="calc-result"></div>
 <button class="wa-send" id="sheetWaBtn" style="display:none" onclick="sendCalcWhatsApp('sheet')">Send result on WhatsApp</button>
+</section>
 
 <script>
     let lastGlassResult = "";
