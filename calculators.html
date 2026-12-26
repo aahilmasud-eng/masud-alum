@@ -202,6 +202,24 @@
     <p class="menu"><a href="index.html">Home</a> | <a href="services.html">Services</a> | <a href="catalog.html">Catalog</a> | <a href="calculators.html">Calculators</a> | <a href="index.html#contact">Contact</a> | <button id="langBtn" onclick="changeLang()">বাংলা</button> <button id="darkBtn" onclick="toggleDark()" title="Dark mode">🌙</button></p>
     <h1>Calculators</h1>
     <p><b>MASUD Aluminium &amp; Glass</b> — Quality, Design &amp; Trust</p>
+<h2 id="barSection">Aluminium Bar Cutting Calculator</h2>
+<p>Bar length (mm):</p>
+<input type="number" id="bar" placeholder="e.g. 6000">
+<p>Kerf (mm):</p>
+<input type="number" id="kerf" placeholder="e.g. 3">
+<p>Weight per metre (kg/m):</p>
+<input type="number" id="kgm" step="0.01" placeholder="e.g. 1.5 (optional)">
+<p>Price per kg (AED):</p>
+<input type="number" id="pricekg" step="0.01" placeholder="e.g. 20 (optional)">
+<p>Cut sizes and pieces:</p>
+<div id="cutRows">
+<div class="cut-row"><span>Cut size (mm):</span><input type="number" class="cut-size" placeholder="e.g. 2990"><span>Pieces:</span><input type="number" class="cut-pieces" placeholder="e.g. 20"><button class="remove-row" onclick="removeRow(this)">Remove</button></div>
+</div>
+<button id="addRowBtn" onclick="addRow()">+ Add size</button>
+<br><br>
+<button onclick="barCalc()">Calculate</button>
+<div id="barResult" class="calc-result"></div>
+<button class="wa-send" id="barWaBtn" style="display:none" onclick="sendCalcWhatsApp('bar')">Send result on WhatsApp</button>
 <h2 id="calculator">Glass Price &amp; Weight Calculator</h2>
 <p>Width (mm):</p>
 <input type="number" id="width" placeholder="e.g. 1000">
@@ -222,24 +240,6 @@
 <button onclick="calculate()">Calculate</button>
 <div id="result" class="calc-result"></div>
 <button class="wa-send" id="glassWaBtn" style="display:none" onclick="sendCalcWhatsApp('glass')">Send result on WhatsApp</button>
-<h2 id="barSection">Aluminium Bar Cutting Calculator</h2>
-<p>Bar length (mm):</p>
-<input type="number" id="bar" placeholder="e.g. 6000">
-<p>Kerf (mm):</p>
-<input type="number" id="kerf" placeholder="e.g. 3">
-<p>Weight per metre (kg/m):</p>
-<input type="number" id="kgm" step="0.01" placeholder="e.g. 1.5 (optional)">
-<p>Price per kg (AED):</p>
-<input type="number" id="pricekg" step="0.01" placeholder="e.g. 20 (optional)">
-<p>Cut sizes and pieces:</p>
-<div id="cutRows">
-<div class="cut-row"><span>Cut size (mm):</span><input type="number" class="cut-size" placeholder="e.g. 2990"><span>Pieces:</span><input type="number" class="cut-pieces" placeholder="e.g. 20"><button class="remove-row" onclick="removeRow(this)">Remove</button></div>
-</div>
-<button id="addRowBtn" onclick="addRow()">+ Add size</button>
-<br><br>
-<button onclick="barCalc()">Calculate</button>
-<div id="barResult" class="calc-result"></div>
-<button class="wa-send" id="barWaBtn" style="display:none" onclick="sendCalcWhatsApp('bar')">Send result on WhatsApp</button>
 <h2 id="sheetSection">Glass Sheet Cutting Calculator</h2>
 <p>Sheet width (mm):</p>
 <input type="number" id="sheetW" value="2200">
