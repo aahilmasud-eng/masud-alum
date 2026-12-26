@@ -270,13 +270,16 @@
         let text = "Hello Masud, here is my calculator result:\n" + result;
         window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(text), "_blank");
     }
-    function calculate() {
+    function calculate(silent) {
         let w = Number(document.getElementById("width").value);
         let h = Number(document.getElementById("height").value);
         let t = Number(document.getElementById("gt").value);
         let rate = Number(document.getElementById("rate").value);
         let qty = Number(document.getElementById("qty").value);
-        if (!w || !h || !rate || !qty) { alert("Please fill in all fields!"); return; }
+        if (!w || !h || !rate || !qty) {
+            if (silent) { document.getElementById("result").innerHTML = ""; lastGlassResult = ""; document.getElementById("glassWaBtn").style.display = "none"; return; }
+            alert("Please fill in all fields!"); return;
+        }
         let areaOne = (w * h) / 1000000;
         let area = areaOne * qty;
         let price = area * rate;
@@ -320,6 +323,7 @@
         let rows = document.querySelectorAll(".cut-row");
         if (rows.length <= 1) { alert("At least one size is needed!"); return; }
         btn.parentElement.remove();
+        barCalc(true);
     }
     function nestBars(bar, kerf, items) {
         // items: [{size, pieces}] -> expand, sort descending, best-fit decreasing
@@ -343,21 +347,25 @@
         });
         return bars;
     }
-    function barCalc() {
+    function barCalc(silent) {
         let bar = Number(document.getElementById("bar").value);
         let kerf = Number(document.getElementById("kerf").value);
-        if (bar <= 0) { alert("Please enter bar length!"); return; }
+        function barInvalid(msg) {
+            if (silent) { document.getElementById("barResult").innerHTML = ""; lastBarResult = ""; document.getElementById("barWaBtn").style.display = "none"; }
+            else if (msg) alert(msg);
+        }
+        if (bar <= 0) { barInvalid("Please enter bar length!"); return; }
         if (kerf < 0) kerf = 0;
-        let items = [], totalPieces = 0, valid = true;
+        let items = [], totalPieces = 0, valid = true, errMsg = "";
         document.querySelectorAll(".cut-row").forEach(function(row){
             let size = Number(row.querySelector(".cut-size").value);
             let pcs = Number(row.querySelector(".cut-pieces").value);
             if (size <= 0 || pcs <= 0) { valid = false; return; }
-            if (size > bar) { valid = false; alert("Cut size " + size + " mm is bigger than bar " + bar + " mm!"); return; }
+            if (size > bar) { valid = false; errMsg = "Cut size " + size + " mm is bigger than bar " + bar + " mm!"; return; }
             items.push({size:size, pieces:pcs});
             totalPieces += pcs;
         });
-        if (!valid || items.length == 0) { if (items.length==0 || valid==false) { /* alert already or below */ } if (!valid && items.length>0) return; if (items.length==0) { alert("Please fill in cut size and pieces!"); return; } }
+        if (!valid || items.length == 0) { barInvalid(errMsg || "Please fill in cut size and pieces!"); return; }
         let bars = nestBars(bar, kerf, items);
         let totalUsed = 0, lines = [];
         bars.forEach(function(b, i){
@@ -435,6 +443,7 @@
         let rows = document.querySelectorAll(".sheet-row");
         if (rows.length <= 1) { alert("At least one piece size is needed!"); return; }
         btn.parentElement.remove();
+        sheetCalc(true);
     }
     // 2D shelf packing. Tries several strategies (orientation preference,
     // sort order, shelf direction) and keeps the one using fewest sheets.
@@ -510,13 +519,17 @@
         });
         return best;
     }
-    function sheetCalc() {
+    function sheetCalc(silent) {
         let SW = Number(document.getElementById("sheetW").value);
         let SH = Number(document.getElementById("sheetH").value);
         let gap = Number(document.getElementById("sheetGap").value);
-        if (SW <= 0 || SH <= 0) { alert("Please enter sheet width and height!"); return; }
+        function sheetInvalid(msg) {
+            if (silent) { document.getElementById("sheetResult").innerHTML = ""; lastSheetResult = ""; document.getElementById("sheetWaBtn").style.display = "none"; }
+            else if (msg) alert(msg);
+        }
+        if (SW <= 0 || SH <= 0) { sheetInvalid("Please enter sheet width and height!"); return; }
         if (gap < 0) gap = 0;
-        let items = [], pieces = [], totalPieces = 0, valid = true;
+        let items = [], pieces = [], totalPieces = 0, valid = true, errMsg = "";
         document.querySelectorAll(".sheet-row").forEach(function(row){
             let w = Number(row.querySelector(".piece-w").value);
             let h = Number(row.querySelector(".piece-h").value);
@@ -524,16 +537,16 @@
             if (w <= 0 || h <= 0 || qty <= 0) { valid = false; return; }
             if (!((w <= SW && h <= SH) || (h <= SW && w <= SH))) {
                 valid = false;
-                alert("Piece " + w + " x " + h + " mm is bigger than sheet " + SW + " x " + SH + " mm!");
+                errMsg = "Piece " + w + " x " + h + " mm is bigger than sheet " + SW + " x " + SH + " mm!";
                 return;
             }
             items.push({w:w, h:h, qty:qty});
             for (let i=0;i<qty;i++) pieces.push({w:w, h:h});
             totalPieces += qty;
         });
-        if (!valid || items.length == 0) { if (items.length == 0) alert("Please fill in piece width, height and pieces!"); return; }
+        if (!valid || items.length == 0) { sheetInvalid(errMsg || "Please fill in piece width, height and pieces!"); return; }
         let sheets = nestSheets(SW, SH, gap, pieces);
-        if (!sheets) { alert("Pieces do not fit on this sheet!"); return; }
+        if (!sheets) { sheetInvalid("Pieces do not fit on this sheet!"); return; }
         let pieceArea = pieces.reduce(function(a,pc){ return a + pc.w*pc.h; }, 0);
         let sheetArea = SW * SH * sheets.length;
         let usedPct = (pieceArea / sheetArea * 100).toFixed(2);
@@ -572,6 +585,31 @@
             "\nTotal pieces: " + totalPieces + " | Sheets needed: " + sheets.length + " | Used area: " + usedPct + "% | Waste: " + wastePct + "%\n" + textLines.join("\n");
         document.getElementById("sheetWaBtn").style.display = "inline-block";
     }
+    // Live auto-calculation: typing/changing any field recalculates at once
+    // (silently, no alerts). Calculate buttons still work as before.
+    // Event delegation also covers dynamically added rows.
+    (function () {
+        let timers = {};
+        function schedule(name, fn, delay) {
+            clearTimeout(timers[name]);
+            timers[name] = setTimeout(function () { fn(true); }, delay);
+        }
+        function onField(e) {
+            let el = e.target;
+            if (!el || !el.id && !el.className) return;
+            let id = el.id || "";
+            let cls = (typeof el.className === "string") ? el.className : "";
+            if (["bar", "kerf", "kgm", "pricekg"].indexOf(id) >= 0 || cls.indexOf("cut-size") >= 0 || cls.indexOf("cut-pieces") >= 0) {
+                schedule("bar", barCalc, 200);
+            } else if (["width", "height", "gt", "rate", "qty"].indexOf(id) >= 0) {
+                schedule("glass", calculate, 150);
+            } else if (["sheetW", "sheetH", "sheetGap"].indexOf(id) >= 0 || cls.indexOf("piece-w") >= 0 || cls.indexOf("piece-h") >= 0 || cls.indexOf("piece-qty") >= 0) {
+                schedule("sheet", sheetCalc, 300);
+            }
+        }
+        document.addEventListener("input", onField);
+        document.addEventListener("change", onField);
+    })();
 </script>
 <hr>
 <p>&copy; 2026 MASUD Aluminium &amp; Glass</p>
