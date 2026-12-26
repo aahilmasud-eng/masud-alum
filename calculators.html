@@ -178,6 +178,13 @@
         #addRowBtn:hover { background-color: #d68910; }
         .calc-result { font-weight: bold; color: #0b3d66; white-space: pre-line; line-height: 1.7; }
         body.dark .calc-result { color: #f5c542; }
+        .bar-summary { max-width: 560px; margin: 18px auto; padding: 18px 22px; background: linear-gradient(135deg, #0b3d66, #1466a8); border: 3px solid #f5c542; border-radius: 16px; box-shadow: 0 6px 18px rgba(11,61,102,.35); text-align: center; }
+        .bar-summary .big-line { display: block; font-size: 22px; font-weight: 800; line-height: 1.55; color: #ffffff; }
+        .bar-summary .big-line .big-value { color: #f5c542; }
+        body.dark .bar-summary { background: linear-gradient(135deg, #0f172a, #0b3d66); border-color: #f5c542; box-shadow: 0 6px 18px rgba(0,0,0,.65); }
+        body.dark .bar-summary .big-line { color: #e2e8f0; }
+        body.dark .bar-summary .big-line .big-value { color: #f5c542; }
+        @media (max-width: 600px) { .bar-summary .big-line { font-size: 20px; } }
         </style>
     </head>
 <body>
@@ -218,7 +225,7 @@
 <button id="addRowBtn" onclick="addRow()">+ Add size</button>
 <br><br>
 <button onclick="barCalc()">Calculate</button>
-<p id="barResult" class="calc-result"></p>
+<div id="barResult" class="calc-result"></div>
 <button class="wa-send" id="barWaBtn" style="display:none" onclick="sendCalcWhatsApp('bar')">Send result on WhatsApp</button>
 <script>
     let lastGlassResult = "";
@@ -327,21 +334,33 @@
                 ? it.size + " mm: এক বারে " + perBar + " পিস (অফকাট " + off + " mm) — মোট " + it.pieces + " পিস"
                 : it.size + " mm: " + perBar + " pcs per bar (offcut " + off + " mm) — total " + it.pieces + " pcs";
         });
-        let summary = sizeLines.join("\n") + "\n" + (bnLang
+        let totalLine = bnLang
             ? "মোট পিস: " + totalPieces + " | মোট বার লাগবে: " + bars.length + " | ওয়েস্ট: " + waste + " mm (" + wastePct + "%)"
-            : "Total pieces: " + totalPieces + " | Total bars needed: " + bars.length + " | Waste: " + waste + " mm (" + wastePct + "%)");
+            : "Total pieces: " + totalPieces + " | Total bars needed: " + bars.length + " | Waste: " + waste + " mm (" + wastePct + "%)";
         let kgm = Number(document.getElementById("kgm").value);
         let weightLines = "";
+        let bigLines = bnLang
+            ? ["মোট পিস: <span class=\"big-value\">" + totalPieces + "</span>",
+               "মোট বার লাগবে: <span class=\"big-value\">" + bars.length + "</span>",
+               "ওয়েস্ট: <span class=\"big-value\">" + waste + " mm (" + wastePct + "%)</span>"]
+            : ["Total pieces: <span class=\"big-value\">" + totalPieces + "</span>",
+               "Total bars needed: <span class=\"big-value\">" + bars.length + "</span>",
+               "Waste: <span class=\"big-value\">" + waste + " mm (" + wastePct + "%)</span>"];
         if (kgm > 0) {
             let barsKg = bars.length * (bar/1000) * kgm;
             let cutLen = items.reduce(function(a,it){ return a + it.size*it.pieces; },0);
             let cutsKg = (cutLen/1000) * kgm;
+            bigLines.push(bnLang
+              ? "মোট বারের ওজন: <span class=\"big-value\">" + barsKg.toFixed(2) + " kg</span>"
+              : "Total bar weight: <span class=\"big-value\">" + barsKg.toFixed(2) + " kg</span>");
             weightLines = bnLang
               ? "\nমোট বারের ওজন: " + barsKg.toFixed(2) + " kg | কাটা পিসের ওজন: " + cutsKg.toFixed(2) + " kg"
               : "\nTotal bar weight: " + barsKg.toFixed(2) + " kg | Cut pieces weight: " + cutsKg.toFixed(2) + " kg";
         }
-        summary = summary + weightLines;
-        document.getElementById("barResult").innerText = summary + "\n" + lines.join("\n");
+        let summary = sizeLines.join("\n") + "\n" + totalLine + weightLines;
+        let bigBox = "<div class=\"bar-summary\">" + bigLines.map(function(l){ return "<span class=\"big-line\">" + l + "</span>"; }).join("") + "</div>";
+        let normalLines = sizeLines.join("\n") + (weightLines ? "\n" + (bnLang ? "কাটা পিসের ওজন: " : "Cut pieces weight: ") + weightLines.split("| ")[1].split(": ")[1] : "") + "\n" + lines.join("\n");
+        document.getElementById("barResult").innerHTML = bigBox + normalLines;
         let itemText = items.map(function(it){ return it.size + " mm x " + it.pieces + " pcs"; }).join(", ");
         lastBarResult = "Bar Cutting Calculator\nBar: " + bar + " mm, Kerf: " + kerf + " mm\nCuts: " + itemText + "\n" + summary + "\n" + lines.join("\n");
         document.getElementById("barWaBtn").style.display = "inline-block";
