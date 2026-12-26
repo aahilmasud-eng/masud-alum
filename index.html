@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>try{if(localStorage.getItem("viewMode")=="desktop"){document.querySelector('meta[name="viewport"]').setAttribute("content","width=1200");}}catch(e){}</script>
         <title>MASUD Aluminium & Glass</title>
         <link rel="icon" href="masud-bond-icon.png">
         <meta name="description" content="Aluminium and glass works in the UAE — sliding doors, casement windows, folding doors, shower enclosures, glass partitions and curtain walls. Quality, Design & Trust.">
@@ -204,7 +205,7 @@
         body.dark th { background-color: #0b3d66; color: #e2e8f0; }
         body.dark td { color: #e2e8f0; }
         body.dark .wa-float { background-color: #25d366; color: white; }
-        #darkBtn { padding: 6px 14px; font-size: 16px; }
+        #darkBtn, #viewBtn { padding: 6px 14px; font-size: 16px; }
 
         .quote-form { max-width: 420px; margin: 20px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 12px gray; }
         .quote-form label { display: block; margin: 12px 0 5px; font-weight: bold; color: #0b3d66; }
@@ -216,7 +217,7 @@
         </style>
     </head>
 <body>
-    <p class="menu"><a href="services.html">Services</a> | <a href="catalog.html">Catalog</a> | <a href="calculators.html">Calculators</a> | <a href="#contact">Contact</a> | <button id="langBtn" onclick="changeLang()">বাংলা</button> <button id="darkBtn" onclick="toggleDark()" title="Dark mode">🌙</button></p>
+    <p class="menu"><a href="services.html">Services</a> | <a href="catalog.html">Catalog</a> | <a href="calculators.html">Calculators</a> | <a href="#contact">Contact</a> | <button id="langBtn" onclick="changeLang()">বাংলা</button> <button id="darkBtn" onclick="toggleDark()" title="Dark mode">🌙</button> <button id="viewBtn" onclick="toggleView()" title="Desktop mode">🖥️</button></p>
     <img class="banner" src="images/banner.jpg" alt="MASUD Aluminium &amp; Glass — Quality, Design &amp; Trust">
     <h1>MASUD Aluminium &amp; Glass</h1>
     <p><b>Quality, Design &amp; Trust</b></p>
@@ -393,6 +394,25 @@ function toggleDark() {
   applyTheme();
 }
 applyTheme();
+</script>
+
+<script>
+// Desktop / Mobile mode: 🖥️ switches to desktop width (1200), 📱 back to
+// mobile width. The choice is saved and applied on every page.
+function applyView() {
+  let desktop = localStorage.getItem("viewMode") == "desktop";
+  document.querySelector('meta[name="viewport"]').setAttribute("content", desktop ? "width=1200" : "width=device-width, initial-scale=1");
+  let btn = document.getElementById("viewBtn");
+  btn.innerText = desktop ? "📱" : "🖥️";
+  btn.title = desktop ? "Mobile mode" : "Desktop mode";
+  btn.dataset.en = btn.innerText;
+}
+function toggleView() {
+  let desktop = localStorage.getItem("viewMode") == "desktop";
+  localStorage.setItem("viewMode", desktop ? "mobile" : "desktop");
+  applyView();
+}
+applyView();
 </script>
 
 <script>
