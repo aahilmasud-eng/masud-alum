@@ -184,11 +184,18 @@
     <p class="menu"><a href="index.html">Home</a> | <a href="services.html">Services</a> | <a href="catalog.html">Catalog</a> | <a href="calculators.html">Calculators</a> | <a href="index.html#contact">Contact</a> | <button id="langBtn" onclick="changeLang()">বাংলা</button> <button id="darkBtn" onclick="toggleDark()" title="Dark mode">🌙</button></p>
     <h1>Calculators</h1>
     <p><b>MASUD Aluminium &amp; Glass</b> — Quality, Design &amp; Trust</p>
-<h2 id="calculator">Glass Price Calculator</h2>
+<h2 id="calculator">Glass Price &amp; Weight Calculator</h2>
 <p>Width (mm):</p>
 <input type="number" id="width" placeholder="e.g. 1000">
 <p>Height (mm):</p>
-<input type="number" id="height" placeholder="e.g. 1000">
+<input type="number" id="height" placeholder="e.g. 2000">
+<p>Thickness (mm):</p>
+<select id="gt">
+    <option value="6">6 mm</option>
+    <option value="8">8 mm</option>
+    <option value="10" selected>10 mm</option>
+    <option value="12">12 mm</option>
+</select>
 <p>Price per square metre (AED):</p>
 <input type="number" id="rate" placeholder="e.g. 150">
 <p>How many pieces?</p>
@@ -197,11 +204,13 @@
 <button onclick="calculate()">Calculate</button>
 <p id="result" class="calc-result"></p>
 <button class="wa-send" id="glassWaBtn" style="display:none" onclick="sendCalcWhatsApp('glass')">Send result on WhatsApp</button>
-<h2 id="barSection">Bar Cutting Calculator</h2>
+<h2 id="barSection">Aluminium Bar Cutting Calculator</h2>
 <p>Bar length (mm):</p>
 <input type="number" id="bar" placeholder="e.g. 6000">
 <p>Kerf (mm):</p>
 <input type="number" id="kerf" placeholder="e.g. 3">
+<p>Weight per metre (kg/m):</p>
+<input type="number" id="kgm" step="0.01" placeholder="e.g. 1.5 (optional)">
 <p>Cut sizes and pieces:</p>
 <div id="cutRows">
 <div class="cut-row"><span>Cut size (mm):</span><input type="number" class="cut-size" placeholder="e.g. 2990"><span>Pieces:</span><input type="number" class="cut-pieces" placeholder="e.g. 20"><button class="remove-row" onclick="removeRow(this)">Remove</button></div>
@@ -211,28 +220,11 @@
 <button onclick="barCalc()">Calculate</button>
 <p id="barResult" class="calc-result"></p>
 <button class="wa-send" id="barWaBtn" style="display:none" onclick="sendCalcWhatsApp('bar')">Send result on WhatsApp</button>
-<h2 id="weight">Glass Weight Calculator</h2>
-<p>Width (mm):</p>
-<input type="number" id="gw" placeholder="e.g. 1000">
-<p>Height (mm):</p>
-<input type="number" id="gh" placeholder="e.g. 2000">
-<p>Thickness (mm):</p>
-<select id="gt">
-    <option value="6">6 mm</option>
-    <option value="8">8 mm</option>
-    <option value="10" selected>10 mm</option>
-    <option value="12">12 mm</option>
-</select>
-<br><br>
-<button onclick="weightCalc()">Calculate Weight</button>
-<p id="weightResult" class="calc-result"></p>
-<button class="wa-send" id="weightWaBtn" style="display:none" onclick="sendCalcWhatsApp('weight')">Send result on WhatsApp</button>
 <script>
     let lastGlassResult = "";
     let lastBarResult = "";
-    let lastWeightResult = "";
     function sendCalcWhatsApp(type) {
-        let result = type == "glass" ? lastGlassResult : type == "bar" ? lastBarResult : lastWeightResult;
+        let result = type == "glass" ? lastGlassResult : lastBarResult;
         if (!result) { alert("Please calculate first."); return; }
         let link = document.querySelector(".wa-float").href;
         let match = link.match(/wa\.me\/(\d+)/);
@@ -241,21 +233,33 @@
         window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(text), "_blank");
     }
     function calculate() {
-        let w = document.getElementById("width").value;
-        let h = document.getElementById("height").value;
-        let rate = document.getElementById("rate").value;
-        let qty = document.getElementById("qty").value;
-        if (w == "" || h == "" || rate == "" || qty == "") {
-            alert("Please fill in all fields!");
-            return;
-        }
+        let w = Number(document.getElementById("width").value);
+        let h = Number(document.getElementById("height").value);
+        let t = Number(document.getElementById("gt").value);
+        let rate = Number(document.getElementById("rate").value);
+        let qty = Number(document.getElementById("qty").value);
+        if (!w || !h || !rate || !qty) { alert("Please fill in all fields!"); return; }
         let areaOne = (w * h) / 1000000;
         let area = areaOne * qty;
         let price = area * rate;
-        lastGlassResult = "Glass Price Calculator\nSize: " + w + " x " + h + " mm, Quantity: " + qty + ", Rate: " + rate + " AED/sqm\nArea (one piece): " + areaOne.toFixed(2) + " m\u00B2\nTotal area: " + area.toFixed(2) + " m\u00B2\nTotal price: " + price.toFixed(2) + " AED";
-        document.getElementById("result").innerText = "Area (one piece): " + areaOne.toFixed(2) + " m\u00B2\nTotal area: " + area.toFixed(2) + " m\u00B2\nTotal price: " + price.toFixed(2) + " AED";
+        let kgOne = areaOne * t * 2.5;
+        let kg = kgOne * qty;
+        let bnLang = (typeof lang !== "undefined" && lang == "bn");
+        let lines = bnLang
+          ? ["এক পিসের ক্ষেত্রফল: " + areaOne.toFixed(2) + " m\u00B2",
+             "মোট ক্ষেত্রফল: " + area.toFixed(2) + " m\u00B2 (বর্গমিটার)",
+             "মোট দাম: " + price.toFixed(2) + " AED",
+             "এক পিসের ওজন: " + kgOne.toFixed(2) + " kg",
+             "মোট ওজন: " + kg.toFixed(2) + " kg"]
+          : ["Area (one piece): " + areaOne.toFixed(2) + " m\u00B2",
+             "Total area: " + area.toFixed(2) + " m\u00B2",
+             "Total price: " + price.toFixed(2) + " AED",
+             "Weight (one piece): " + kgOne.toFixed(2) + " kg",
+             "Total weight: " + kg.toFixed(2) + " kg"];
+        document.getElementById("result").innerText = lines.join("\n");
+        lastGlassResult = "Glass Price & Weight Calculator\nSize: " + w + " x " + h + " mm, Thickness: " + t + " mm, Quantity: " + qty + ", Rate: " + rate + " AED/sqm\n" + lines.join("\n");
         document.getElementById("glassWaBtn").style.display = "inline-block";
-        }
+    }
     function addRow() {
         let row = document.createElement("div");
         row.className = "cut-row";
@@ -326,24 +330,21 @@
         let summary = sizeLines.join("\n") + "\n" + (bnLang
             ? "মোট পিস: " + totalPieces + " | মোট বার লাগবে: " + bars.length + " | ওয়েস্ট: " + waste + " mm (" + wastePct + "%)"
             : "Total pieces: " + totalPieces + " | Total bars needed: " + bars.length + " | Waste: " + waste + " mm (" + wastePct + "%)");
+        let kgm = Number(document.getElementById("kgm").value);
+        let weightLines = "";
+        if (kgm > 0) {
+            let barsKg = bars.length * (bar/1000) * kgm;
+            let cutLen = items.reduce(function(a,it){ return a + it.size*it.pieces; },0);
+            let cutsKg = (cutLen/1000) * kgm;
+            weightLines = bnLang
+              ? "\nমোট বারের ওজন: " + barsKg.toFixed(2) + " kg | কাটা পিসের ওজন: " + cutsKg.toFixed(2) + " kg"
+              : "\nTotal bar weight: " + barsKg.toFixed(2) + " kg | Cut pieces weight: " + cutsKg.toFixed(2) + " kg";
+        }
+        summary = summary + weightLines;
         document.getElementById("barResult").innerText = summary + "\n" + lines.join("\n");
         let itemText = items.map(function(it){ return it.size + " mm x " + it.pieces + " pcs"; }).join(", ");
         lastBarResult = "Bar Cutting Calculator\nBar: " + bar + " mm, Kerf: " + kerf + " mm\nCuts: " + itemText + "\n" + summary + "\n" + lines.join("\n");
         document.getElementById("barWaBtn").style.display = "inline-block";
-    }
-    function weightCalc() {
-        let w = Number(document.getElementById("gw").value);
-        let h = Number(document.getElementById("gh").value);
-        let t = Number(document.getElementById("gt").value);
-        if (w == 0 || h == 0) {
-            alert("Please enter width and height!");
-            return;
-        }
-        let area = (w * h) / 1000000;
-        let kg = area * t * 2.5;
-        lastWeightResult = "Glass Weight Calculator\nSize: " + w + " x " + h + " mm, Thickness: " + t + " mm\nArea: " + area.toFixed(2) + " m\u00B2\nThis glass weighs about " + kg.toFixed(2) + " kg";
-        document.getElementById("weightResult").innerText = "Area: " + area.toFixed(2) + " m\u00B2\nThis glass weighs about " + kg.toFixed(2) + " kg";
-        document.getElementById("weightWaBtn").style.display = "inline-block";
     }
 </script>
 <hr>
@@ -351,7 +352,7 @@
 
 <script>
 let lang = localStorage.getItem("lang") || "en";
-const bn = {"Get a Quote": "দাম জানুন (কোট নিন)", "Fill in the form and send it to us on WhatsApp.": "ফর্মটা পূরণ করে WhatsApp-এ আমাদের পাঠান।", "Your Name": "আপনার নাম", "Phone Number": "ফোন নম্বর", "Select Service": "সার্ভিস বেছে নিন", "Please select": "বেছে নিন", "Sliding Door / Window": "স্লাইডিং দরজা / জানালা", "Casement Window / Door": "কেসমেন্ট জানালা / দরজা", "Folding Door": "ফোল্ডিং দরজা", "Shower Enclosure": "শাওয়ার এনক্লোজার", "Glass Partition / Mirror": "গ্লাস পার্টিশন / আয়না", "Curtain Wall / Facade": "কার্টেন ওয়াল / ফ্যাসাড", "Other Aluminium / Glass Work": "অন্য অ্যালুমিনিয়াম / গ্লাসের কাজ", "Width (mm) (optional):": "চওড়া (মিমি) (ঐচ্ছিক):", "Height (mm) (optional):": "উচ্চতা (মিমি) (ঐচ্ছিক):", "Your Message": "আপনার মেসেজ", "Send on WhatsApp": "WhatsApp-এ পাঠান", "Send result on WhatsApp": "ফলাফল WhatsApp-এ পাঠান", "Our Work": "আমাদের কাজ", "Sliding Door": "স্লাইডিং দরজা", "Casement Window": "কেসমেন্ট জানালা", "Folding Door": "ফোল্ডিং দরজা", "Shower Enclosure": "শাওয়ার এনক্লোজার", "Glass Partition": "গ্লাস পার্টিশন", "Curtain Wall": "কার্টেন ওয়াল", "Hardware": "হার্ডওয়্যার", "Services": "সার্ভিস", "Catalog": "ক্যাটালগ", "Calculators": "ক্যালকুলেটর", "Contact": "যোগাযোগ", "Home": "হোম", "Quality, Design & Trust": "মান, ডিজাইন ও বিশ্বাস", "All Kinds of Aluminium & Glass Works in the UAE": "UAE-তে সব ধরনের অ্যালুমিনিয়াম ও গ্লাসের কাজ", "Experienced with Technal, Gutmann, Schüco, Alumil, Brital & Gulf systems": "Technal, Gutmann, Schüco, Alumil, Brital ও Gulf সিস্টেমে অভিজ্ঞ", "Founded by Masud — Aluminium Specialist since 2010": "প্রতিষ্ঠাতা মাসুদ — ২০১০ সাল থেকে অ্যালুমিনিয়াম বিশেষজ্ঞ", "Our Services": "আমাদের সার্ভিস", "We design your house to be modern, luxurious, elegant and beautiful, with premium aluminium and glass": "আমরা আপনার বাড়িকে প্রিমিয়াম অ্যালুমিনিয়াম ও গ্লাস দিয়ে আধুনিক, বিলাসবহুল, মার্জিত ও সুন্দর করে ডিজাইন করি", "My Facebook Page": "আমার ফেসবুক পেজ", "Contact Us": "যোগাযোগ করুন", "Why Choose Us?": "কেন আমাদের বেছে নেবেন?", "Working in the UAE since 2010": "২০১০ সাল থেকে UAE-তে কাজ করছি", "We are experienced with Technal, Schüco, Alumil, Gutmann, Brital and Gulf systems.": "আমরা Technal, Schüco, Alumil, Gutmann, Brital ও Gulf সিস্টেমে অভিজ্ঞ।", "We use premium materials, give our best in every job, and always deliver your work on time.": "আমরা প্রিমিয়াম মাল ব্যবহার করি, প্রতিটা কাজে সেরাটা দিই, আর সবসময় সময়মতো কাজ পৌঁছে দিই।", "Message on WhatsApp": "WhatsApp-এ মেসেজ করুন", "The Perfect Place for Aluminium & Glass Solutions": "অ্যালুমিনিয়াম ও গ্লাস সমাধানের সেরা জায়গা", "All kinds of aluminium and glass works": "সব ধরনের অ্যালুমিনিয়াম ও গ্লাসের কাজ", "Sliding Doors & Windows": "স্লাইডিং দরজা ও জানালা", "Smooth, strong sliding systems for homes and offices.": "বাড়ি ও অফিসের জন্য মসৃণ, মজবুত স্লাইডিং সিস্টেম।", "Casement Windows & Doors": "কেসমেন্ট জানালা ও দরজা", "Classic opening windows and doors with perfect finishing.": "নিখুঁত ফিনিশিংসহ ক্লাসিক খোলা জানালা ও দরজা।", "Folding Doors": "ফোল্ডিং দরজা", "Brital folding systems for wide, open spaces.": "বড় খোলা জায়গার জন্য Brital ফোল্ডিং সিস্টেম।", "Shower Enclosures": "শাওয়ার এনক্লোজার", "Elegant glass shower enclosures with premium fittings.": "প্রিমিয়াম ফিটিংসসহ মার্জিত গ্লাসের শাওয়ার ঘের।", "Glass Partitions & Mirrors": "গ্লাস পার্টিশন ও আয়না", "Office glass partitions and custom mirrors.": "অফিসের গ্লাস পার্টিশন ও কাস্টম আয়না।", "Curtain Walls & Facades": "কার্টেন ওয়াল ও ফ্যাসাড", "Modern glass facades for buildings.": "বিল্ডিংয়ের জন্য আধুনিক গ্লাসের ফ্যাসাড।", "Sliding Door Systems": "স্লাইডিং দরজা সিস্টেম", "Premium sliding systems — smooth, strong and elegant.": "প্রিমিয়াম স্লাইডিং সিস্টেম — মসৃণ, মজবুত ও মার্জিত।", "Casement Systems": "কেসমেন্ট সিস্টেম", "Opening windows and doors with perfect sealing.": "নিখুঁত সিলিংসহ খোলা জানালা ও দরজা।", "Folding Door Systems": "ফোল্ডিং দরজা সিস্টেম", "Brital folding systems for wide openings.": "বড় খোলা জায়গার জন্য Brital ফোল্ডিং সিস্টেম।", "10 mm glass, black fittings, luxury finish.": "১০ মিমি গ্লাস, কালো ফিটিংস, বিলাসবহুল ফিনিশ।", "Glass Partitions": "গ্লাস পার্টিশন", "Office and home glass partitions.": "অফিস ও বাড়ির গ্লাস পার্টিশন।", "Curtain Wall Systems": "কার্টেন ওয়াল সিস্টেম", "Aluminium Profiles": "অ্যালুমিনিয়াম প্রোফাইল", "Technal, Schüco, Alumil, Gutmann, Brital & Gulf profiles.": "Technal, Schüco, Alumil, Gutmann, Brital ও Gulf প্রোফাইল।", "Glass & Mirrors": "গ্লাস ও আয়না", "Clear, tinted, tempered glass and custom mirrors.": "পরিষ্কার, রঙিন, টেম্পার্ড গ্লাস ও কাস্টম আয়না।", "Accessories & Hardware": "অ্যাক্সেসরিজ ও হার্ডওয়্যার", "Locks, rollers, handles, hinges and fittings.": "লক, রোলার, হ্যান্ডেল, হিঞ্জ ও ফিটিংস।", "Ask for Catalog on WhatsApp": "WhatsApp-এ ক্যাটালগ চান", "pcs per bar": "এক বারে পিস", "Total pieces": "মোট পিস", "Total bars needed": "মোট বার লাগবে", "Waste": "ওয়েস্ট", "Glass Calculator": "গ্লাসের হিসাব", "Glass Price Calculator": "গ্লাসের দামের হিসাব", "Glass Weight Calculator": "গ্লাসের ওজনের হিসাব", "Cut sizes and pieces:": "কাটের মাপ ও পিস:", "Pieces:": "পিস:", "+ Add size": "+ আরেকটা মাপ যোগ করুন", "Remove": "বাদ দিন", "Width (mm):": "চওড়া (মিমি):", "Height (mm):": "উচ্চতা (মিমি):", "Price per square metre (AED):": "প্রতি বর্গমিটারের দাম (AED):", "How many pieces?": "কয় পিস?", "Calculate": "হিসাব করুন", "Bar Cutting Calculator": "বার কাটিং হিসাব", "Bar length (mm):": "বারের লম্বা (মিমি):", "Cut size (mm):": "কাটের মাপ (মিমি):", "Total pieces needed": "মোট কয় পিস লাগবে", "Kerf (mm):": "কের্ফ (মিমি):", "Glass Weight": "গ্লাসের ওজন", "Thickness (mm):": "পুরুত্ব (মিমি):", "Calculate Weight": "ওজন হিসাব করুন"};
+const bn = {"Get a Quote": "দাম জানুন (কোট নিন)", "Fill in the form and send it to us on WhatsApp.": "ফর্মটা পূরণ করে WhatsApp-এ আমাদের পাঠান।", "Your Name": "আপনার নাম", "Phone Number": "ফোন নম্বর", "Select Service": "সার্ভিস বেছে নিন", "Please select": "বেছে নিন", "Sliding Door / Window": "স্লাইডিং দরজা / জানালা", "Casement Window / Door": "কেসমেন্ট জানালা / দরজা", "Folding Door": "ফোল্ডিং দরজা", "Shower Enclosure": "শাওয়ার এনক্লোজার", "Glass Partition / Mirror": "গ্লাস পার্টিশন / আয়না", "Curtain Wall / Facade": "কার্টেন ওয়াল / ফ্যাসাড", "Other Aluminium / Glass Work": "অন্য অ্যালুমিনিয়াম / গ্লাসের কাজ", "Width (mm) (optional):": "চওড়া (মিমি) (ঐচ্ছিক):", "Height (mm) (optional):": "উচ্চতা (মিমি) (ঐচ্ছিক):", "Your Message": "আপনার মেসেজ", "Send on WhatsApp": "WhatsApp-এ পাঠান", "Send result on WhatsApp": "ফলাফল WhatsApp-এ পাঠান", "Our Work": "আমাদের কাজ", "Sliding Door": "স্লাইডিং দরজা", "Casement Window": "কেসমেন্ট জানালা", "Folding Door": "ফোল্ডিং দরজা", "Shower Enclosure": "শাওয়ার এনক্লোজার", "Glass Partition": "গ্লাস পার্টিশন", "Curtain Wall": "কার্টেন ওয়াল", "Hardware": "হার্ডওয়্যার", "Services": "সার্ভিস", "Catalog": "ক্যাটালগ", "Calculators": "ক্যালকুলেটর", "Contact": "যোগাযোগ", "Home": "হোম", "Quality, Design & Trust": "মান, ডিজাইন ও বিশ্বাস", "All Kinds of Aluminium & Glass Works in the UAE": "UAE-তে সব ধরনের অ্যালুমিনিয়াম ও গ্লাসের কাজ", "Experienced with Technal, Gutmann, Schüco, Alumil, Brital & Gulf systems": "Technal, Gutmann, Schüco, Alumil, Brital ও Gulf সিস্টেমে অভিজ্ঞ", "Founded by Masud — Aluminium Specialist since 2010": "প্রতিষ্ঠাতা মাসুদ — ২০১০ সাল থেকে অ্যালুমিনিয়াম বিশেষজ্ঞ", "Our Services": "আমাদের সার্ভিস", "We design your house to be modern, luxurious, elegant and beautiful, with premium aluminium and glass": "আমরা আপনার বাড়িকে প্রিমিয়াম অ্যালুমিনিয়াম ও গ্লাস দিয়ে আধুনিক, বিলাসবহুল, মার্জিত ও সুন্দর করে ডিজাইন করি", "My Facebook Page": "আমার ফেসবুক পেজ", "Contact Us": "যোগাযোগ করুন", "Why Choose Us?": "কেন আমাদের বেছে নেবেন?", "Working in the UAE since 2010": "২০১০ সাল থেকে UAE-তে কাজ করছি", "We are experienced with Technal, Schüco, Alumil, Gutmann, Brital and Gulf systems.": "আমরা Technal, Schüco, Alumil, Gutmann, Brital ও Gulf সিস্টেমে অভিজ্ঞ।", "We use premium materials, give our best in every job, and always deliver your work on time.": "আমরা প্রিমিয়াম মাল ব্যবহার করি, প্রতিটা কাজে সেরাটা দিই, আর সবসময় সময়মতো কাজ পৌঁছে দিই।", "Message on WhatsApp": "WhatsApp-এ মেসেজ করুন", "The Perfect Place for Aluminium & Glass Solutions": "অ্যালুমিনিয়াম ও গ্লাস সমাধানের সেরা জায়গা", "All kinds of aluminium and glass works": "সব ধরনের অ্যালুমিনিয়াম ও গ্লাসের কাজ", "Sliding Doors & Windows": "স্লাইডিং দরজা ও জানালা", "Smooth, strong sliding systems for homes and offices.": "বাড়ি ও অফিসের জন্য মসৃণ, মজবুত স্লাইডিং সিস্টেম।", "Casement Windows & Doors": "কেসমেন্ট জানালা ও দরজা", "Classic opening windows and doors with perfect finishing.": "নিখুঁত ফিনিশিংসহ ক্লাসিক খোলা জানালা ও দরজা।", "Folding Doors": "ফোল্ডিং দরজা", "Brital folding systems for wide, open spaces.": "বড় খোলা জায়গার জন্য Brital ফোল্ডিং সিস্টেম।", "Shower Enclosures": "শাওয়ার এনক্লোজার", "Elegant glass shower enclosures with premium fittings.": "প্রিমিয়াম ফিটিংসসহ মার্জিত গ্লাসের শাওয়ার ঘের।", "Glass Partitions & Mirrors": "গ্লাস পার্টিশন ও আয়না", "Office glass partitions and custom mirrors.": "অফিসের গ্লাস পার্টিশন ও কাস্টম আয়না।", "Curtain Walls & Facades": "কার্টেন ওয়াল ও ফ্যাসাড", "Modern glass facades for buildings.": "বিল্ডিংয়ের জন্য আধুনিক গ্লাসের ফ্যাসাড।", "Sliding Door Systems": "স্লাইডিং দরজা সিস্টেম", "Premium sliding systems — smooth, strong and elegant.": "প্রিমিয়াম স্লাইডিং সিস্টেম — মসৃণ, মজবুত ও মার্জিত।", "Casement Systems": "কেসমেন্ট সিস্টেম", "Opening windows and doors with perfect sealing.": "নিখুঁত সিলিংসহ খোলা জানালা ও দরজা।", "Folding Door Systems": "ফোল্ডিং দরজা সিস্টেম", "Brital folding systems for wide openings.": "বড় খোলা জায়গার জন্য Brital ফোল্ডিং সিস্টেম।", "10 mm glass, black fittings, luxury finish.": "১০ মিমি গ্লাস, কালো ফিটিংস, বিলাসবহুল ফিনিশ।", "Glass Partitions": "গ্লাস পার্টিশন", "Office and home glass partitions.": "অফিস ও বাড়ির গ্লাস পার্টিশন।", "Curtain Wall Systems": "কার্টেন ওয়াল সিস্টেম", "Aluminium Profiles": "অ্যালুমিনিয়াম প্রোফাইল", "Technal, Schüco, Alumil, Gutmann, Brital & Gulf profiles.": "Technal, Schüco, Alumil, Gutmann, Brital ও Gulf প্রোফাইল।", "Glass & Mirrors": "গ্লাস ও আয়না", "Clear, tinted, tempered glass and custom mirrors.": "পরিষ্কার, রঙিন, টেম্পার্ড গ্লাস ও কাস্টম আয়না।", "Accessories & Hardware": "অ্যাক্সেসরিজ ও হার্ডওয়্যার", "Locks, rollers, handles, hinges and fittings.": "লক, রোলার, হ্যান্ডেল, হিঞ্জ ও ফিটিংস।", "Ask for Catalog on WhatsApp": "WhatsApp-এ ক্যাটালগ চান", "pcs per bar": "এক বারে পিস", "Total pieces": "মোট পিস", "Total bars needed": "মোট বার লাগবে", "Waste": "ওয়েস্ট", "Glass Calculator": "গ্লাসের হিসাব", "Glass Price Calculator": "গ্লাসের দামের হিসাব", "Glass Price & Weight Calculator": "গ্লাসের দাম ও ওজনের হিসাব", "Aluminium Bar Cutting Calculator": "অ্যালুমিনিয়াম বার কাটিং হিসাব", "Weight per metre (kg/m):": "প্রতি মিটারের ওজন (kg/m):", "Glass Weight Calculator": "গ্লাসের ওজনের হিসাব", "Cut sizes and pieces:": "কাটের মাপ ও পিস:", "Pieces:": "পিস:", "+ Add size": "+ আরেকটা মাপ যোগ করুন", "Remove": "বাদ দিন", "Width (mm):": "চওড়া (মিমি):", "Height (mm):": "উচ্চতা (মিমি):", "Price per square metre (AED):": "প্রতি বর্গমিটারের দাম (AED):", "How many pieces?": "কয় পিস?", "Calculate": "হিসাব করুন", "Bar Cutting Calculator": "বার কাটিং হিসাব", "Bar length (mm):": "বারের লম্বা (মিমি):", "Cut size (mm):": "কাটের মাপ (মিমি):", "Total pieces needed": "মোট কয় পিস লাগবে", "Kerf (mm):": "কের্ফ (মিমি):", "Glass Weight": "গ্লাসের ওজন", "Thickness (mm):": "পুরুত্ব (মিমি):", "Calculate Weight": "ওজন হিসাব করুন"};
 function applyLang() {
   document.querySelectorAll("h1,h2,h3,p,a,button,li,th,td,figcaption,label,option").forEach(function(el) {
     if (el.children.length > 0) return;
@@ -398,14 +399,12 @@ applyTheme();
         action: window.sendQuote
       };
     }
-    var glass = ["width", "height", "rate", "qty"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var glass = ["width", "height", "gt", "rate", "qty"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     if (glass.indexOf(el) !== -1) return { fields: glass, action: window.calculate };
-    var barFields = [document.getElementById("bar"), document.getElementById("kerf")]
+    var barFields = [document.getElementById("bar"), document.getElementById("kerf"), document.getElementById("kgm")]
       .concat(Array.from(document.querySelectorAll("#cutRows .cut-size, #cutRows .cut-pieces")))
       .filter(Boolean);
     if (barFields.indexOf(el) !== -1) return { fields: barFields, action: window.barCalc };
-    var weight = ["gw", "gh", "gt"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    if (weight.indexOf(el) !== -1) return { fields: weight, action: window.weightCalc };
     return null;
   }
   document.addEventListener("keydown", function (e) {
