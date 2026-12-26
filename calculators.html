@@ -225,6 +225,22 @@
             .calc-card .cut-row input, .calc-card .sheet-row input { width: 120px; max-width: 42vw; }
         }
         
+
+        /* Upload file -> sizes */
+        .upload-card { max-width:760px; margin:26px auto 6px; padding:20px 22px 24px; background:linear-gradient(135deg,#fff8e6,#ffffff); border:2px dashed #f39c12; border-radius:20px; box-shadow:0 8px 24px rgba(11,61,102,.14); box-sizing:border-box; }
+        .upload-card h2 { color:#0b3d66; margin:4px auto 8px; font-size:24px; }
+        .upload-card p { margin:8px auto; line-height:1.6; }
+        .upload-card input[type=file] { width:auto; max-width:94%; background:white; padding:10px; border:2px solid #1466a8; border-radius:12px; font-size:15px; }
+        #uploadStatus { font-weight:bold; color:#0b3d66; white-space:pre-line; line-height:1.7; margin-top:12px; }
+        #uploadPreview { text-align:left; max-width:560px; margin:12px auto; padding:14px 18px; background:#eaf4fb; border:2px solid #1466a8; border-radius:14px; line-height:1.8; font-weight:bold; color:#0b3d66; display:none; }
+        #applyUploadBtn { background-color:#25d366; display:none; margin-top:6px; }
+        #applyUploadBtn:hover { background-color:#1eb85a; }
+        body.dark .upload-card { background:linear-gradient(135deg,#1e293b,#0f172a); border-color:#f5c542; color:#e2e8f0; }
+        body.dark .upload-card h2, body.dark #uploadStatus { color:#f5c542; }
+        body.dark #uploadPreview { background:#0f172a; border-color:#f5c542; color:#e2e8f0; }
+        body.dark .upload-card input[type=file] { background:#1e293b; color:#e2e8f0; border-color:#38bdf8; }
+        @media (max-width:600px){ .upload-card{ margin:20px 10px 4px; padding:16px 12px 20px; } .upload-card h2{font-size:20px;} }
+
         /* Language selector + Google Translate (banner hidden) */
         #langSelect { padding: 6px 8px; font-size: 15px; border-radius: 20px; border: 1px solid #1466a8; background: white; color: #0b3d66; cursor: pointer; max-width: 170px; }
         body.dark #langSelect { background-color: #1e293b; color: #e2e8f0; border-color: #38bdf8; }
@@ -255,6 +271,17 @@
     <div class="menu topbar"><a class="brand" href="index.html">MASUD Aluminium &amp; Glass</a><button id="hamburgerBtn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" title="Menu">☰</button><nav id="navPanel" class="nav-panel"><a href="index.html" onclick="closeMenu()">Home</a><a href="services.html">Services</a><a href="catalog.html">Catalog</a><a href="calculators.html">Calculators</a><a href="index.html#contact" onclick="closeMenu()">Contact</a><div class="nav-controls"><select id="langSelect" class="notranslate" translate="no" onchange="setLanguage(this.value)" title="Language / ভাষা" aria-label="Language"><option value="en">🌐 English</option><option value="bn">বাংলা</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ml">മലയാളം</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="si">සිංහල</option><option value="ne">नेपाली</option><option value="pa">ਪੰਜਾਬੀ</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="or">ଓଡ଼ିଆ</option><option value="as">অসমীয়া</option><option value="ps">پښتو</option><option value="fa">فارسی</option><option value="sd">سنڌي</option><option value="ckb">کوردیی ناوەندی</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="pl">Polski</option><option value="el">Ελληνικά</option><option value="cs">Čeština</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="sv">Svenska</option><option value="da">Dansk</option><option value="no">Norsk</option><option value="fi">Suomi</option><option value="bg">Български</option><option value="hr">Hrvatski</option><option value="sr">Српски</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="lt">Lietuvių</option><option value="lv">Latviešu</option><option value="et">Eesti</option><option value="az">Azərbaycan</option><option value="uz">O‘zbek</option><option value="kk">Қазақша</option><option value="ky">Кыргызча</option><option value="tg">Тоҷикӣ</option><option value="am">አማርኛ</option><option value="sw">Kiswahili</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="so">Soomaali</option><option value="he">עברית</option><option value="ku">Kurmancî</option><option value="sa">संस्कृतम्</option><option value="af">Afrikaans</option><option value="sq">Shqip</option><option value="hy">Հայերեն</option><option value="eu">Euskara</option><option value="be">Беларуская</option><option value="bs">Bosanski</option><option value="ca">Català</option><option value="ceb">Cebuano</option><option value="co">Corsu</option><option value="eo">Esperanto</option><option value="fy">Frysk</option><option value="gl">Galego</option><option value="ka">ქართული</option><option value="ht">Kreyòl ayisyen</option><option value="haw">ʻŌlelo Hawaiʻi</option><option value="hmn">Hmong</option><option value="is">Íslenska</option><option value="ga">Gaeilge</option><option value="jw">Basa Jawa</option><option value="la">Latina</option><option value="lb">Lëtzebuergesch</option><option value="mk">Македонски</option><option value="mg">Malagasy</option><option value="mt">Malti</option><option value="mi">Māori</option><option value="mn">Монгол</option><option value="ny">Chichewa</option><option value="sm">Gagana Samoa</option><option value="gd">Gàidhlig</option><option value="st">Sesotho</option><option value="sn">chiShona</option><option value="su">Basa Sunda</option><option value="tt">Татарча</option><option value="tk">Türkmen</option><option value="ug">ئۇيغۇرچە</option><option value="cy">Cymraeg</option><option value="xh">isiXhosa</option><option value="yi">ייִדיש</option><option value="zu">isiZulu</option></select> <button id="darkBtn" onclick="toggleDark()" title="Dark mode">🌙</button> <button id="viewBtn" onclick="toggleView()" title="Desktop mode">🖥️</button></div></nav></div>
     <h1>Calculators</h1>
     <p><b>MASUD Aluminium &amp; Glass</b> — Quality, Design &amp; Trust</p>
+
+<section class="upload-card">
+<h2>📂 Upload File — ফাইল আপলোড করুন</h2>
+<p>Upload a PDF, photo (JPG/PNG), TXT or CSV file. The calculator will read the sizes from it.<br>
+PDF, ছবি (JPG/PNG), TXT বা CSV ফাইল দিন — ক্যালকুলেটর মাপ পড়ে নেবে।</p>
+<p>Example / উদাহরণ: <b>1510x20</b> &nbsp;|&nbsp; <b>1000x2000 x 4 pcs</b></p>
+<input type="file" id="uploadFile" accept=".pdf,.jpg,.jpeg,.png,.txt,.csv,application/pdf,image/jpeg,image/png,text/plain,text/csv" onchange="handleUploadFile(this)">
+<div id="uploadStatus"></div>
+<div id="uploadPreview"></div>
+<button id="applyUploadBtn" onclick="applyUploadSizes()">✅ Apply sizes to calculator — মাপগুলো ক্যালকুলেটরে বসাও</button>
+</section>
 <section class="calc-card calc-card-1">
 <h2 id="barSection">Aluminium Bar Cutting Calculator</h2>
 <p>Bar length (mm):</p>
@@ -961,6 +988,206 @@
         document.getElementById("sheetWaBtn").style.display = "inline-block";
         document.getElementById("sheetPdfBtn").style.display = "inline-block"; document.getElementById("sheetShareBtn").style.display = "inline-block";
     }
+
+    // ===== Upload file (PDF / JPG / PNG / TXT / CSV) -> read sizes =====
+    let parsedUpload = null;
+    function uploadStatus(msg) { document.getElementById("uploadStatus").textContent = msg || ""; }
+    // PARSER START (pure function, tested separately)
+    function parseSizesFromText(text) {
+        let t = String(text || "");
+        // Bengali digits -> English digits
+        t = t.replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); });
+        t = t.replace(/×/g, "x").replace(/(\d)\s*X\s*(\d)/g, "$1x$2");
+        t = t.replace(/(\d),(\d{3})\b/g, "$1$2"); // 1,510 -> 1510
+        t = t.replace(/(\d)[oO](\d)/g, "$10$2"); // OCR: 15O0 -> 1500
+        let barMap = {}, glassMap = {}, thickness = null;
+        let th = t.match(/(?:thickness|glass)[^0-9]{0,15}(6|8|10|12)\s*mm/i) || t.match(/\b(6|8|10|12)\s*mm\s*(?:glass|thickness)/i);
+        if (th) thickness = Number(th[1]);
+        function addBar(size, pieces) {
+            size = Math.round(Number(size)); pieces = Math.round(Number(pieces));
+            if (size >= 100 && size <= 7000 && pieces >= 1 && pieces <= 999) barMap[size] = (barMap[size] || 0) + pieces;
+        }
+        function addGlass(w, h, qty) {
+            w = Math.round(Number(w)); h = Math.round(Number(h)); qty = Math.round(Number(qty)) || 1;
+            if (w >= 100 && w <= 4000 && h >= 100 && h <= 4000 && qty >= 1 && qty <= 999) {
+                let k = w + "x" + h; glassMap[k] = (glassMap[k] || 0) + qty;
+            }
+        }
+        // Labelled width/height anywhere, e.g. Width: 1000 Height: 2000
+        let lw = t.match(/(?:width|চওড়া)\s*[:=]?\s*(\d{3,4})/i);
+        let lh = t.match(/(?:height|উচ্চতা)\s*[:=]?\s*(\d{3,4})/i);
+        if (lw && lh) addGlass(lw[1], lh[1], 1);
+        t.split(/\r?\n/).forEach(function (rawLine) {
+            let line = " " + rawLine.trim() + " ";
+            if (!/\d/.test(line)) return;
+            let m;
+            // Glass pair with optional qty: 1000x2000, 1000x2000x4, 1000 x 2000 - 4 pcs
+            let pairRe = /(\d{3,4}(?:\.\d+)?)\s*x\s*(\d{3,4}(?:\.\d+)?)(?:\s*(?:mm)?\s*(?:x|[-–—,;]|\s)\s*(?:qty|quantity)?\s*[:=]?\s*(\d{1,3})\s*(?:pcs?|pieces?|nos?)?)?/gi;
+            let usedPair = false;
+            while ((m = pairRe.exec(line)) !== null) {
+                // skip if this is really sheet size labelled as sheet
+                if (/sheet/i.test(line.slice(Math.max(0, m.index - 25), m.index))) continue;
+                addGlass(m[1], m[2], m[3] ? Number(m[3]) : 1); usedPair = true;
+            }
+            if (usedPair) return;
+            // Bar: V-2705-2 / H-2935-4 (Masud's cutting-list style)
+            let vhRe = /\b[VH]\s*[-–]\s*(\d{3,4})\s*[-–]\s*(\d{1,3})\b/gi, vhFound = false;
+            while ((m = vhRe.exec(line)) !== null) { addBar(m[1], m[2]); vhFound = true; }
+            if (vhFound) return;
+            // Bar: 1510x20 / 1510 x 20 pcs (second number small = pieces), may repeat on one line
+            let barRe = /(\d{3,4})\s*(?:mm)?\s*x\s*(\d{1,3})\s*(?:pcs?|pieces?|nos?)?\b/gi, barFound = false;
+            while ((m = barRe.exec(line)) !== null) { if (Number(m[2]) < 100) { addBar(m[1], m[2]); barFound = true; } }
+            if (barFound) return;
+            // Bar: 1510 - 20 pcs / 1510: 20 qty
+            if ((m = line.match(/(\d{3,4})\s*(?:mm)?\s*[-–—:,]\s*(\d{1,3})\s*(?:pcs?|pieces?|nos?|qty|quantity)\b/i))) { addBar(m[1], m[2]); return; }
+            // Bar: 1510 mm ... 20 pcs
+            if ((m = line.match(/(\d{3,4})\s*mm\b[^0-9]{0,25}?(\d{1,3})\s*(?:pcs?|pieces?|nos?)\b/i))) { addBar(m[1], m[2]); return; }
+            // Bar: 20 pcs of 1510 / 20 pcs 1510 mm
+            if ((m = line.match(/(\d{1,3})\s*(?:pcs?|pieces?|nos?)\s*(?:of\s*)?(\d{3,4})\s*(?:mm)?\b/i))) { addBar(m[2], m[1]); return; }
+            // CSV row: 1510,20  or  1510;20
+            if ((m = line.match(/^\s*(?:[A-Za-z][^0-9,;]*)?(\d{3,4})\s*[,;\t]\s*(\d{1,3})\s*(?:pcs?)?\s*$/i))) { addBar(m[1], m[2]); return; }
+        });
+        let bar = Object.keys(barMap).map(function (k) { return { size: Number(k), pieces: barMap[k] }; })
+            .sort(function (a, b) { return b.size - a.size; });
+        let glass = Object.keys(glassMap).map(function (k) { let p = k.split("x"); return { w: Number(p[0]), h: Number(p[1]), qty: glassMap[k] }; });
+        return { bar: bar, glass: glass, thickness: thickness };
+    }
+    // PARSER END
+    function loadScriptOnce(src, check) {
+        return new Promise(function (resolve, reject) {
+            if (check()) { resolve(); return; }
+            let sc = document.createElement("script"); sc.src = src;
+            sc.onload = function () { resolve(); };
+            sc.onerror = function () { reject(new Error("load failed")); };
+            document.head.appendChild(sc);
+        });
+    }
+    function ocrImage(source, label) {
+        return loadScriptOnce("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+            function () { return typeof Tesseract !== "undefined"; })
+        .then(function () {
+            return Tesseract.recognize(source, "eng", { logger: function (msg) {
+                if (msg && msg.status === "recognizing text") {
+                    uploadStatus("📷 Reading photo / ছবি পড়ছি... " + Math.round((msg.progress || 0) * 100) + "%" + (label ? " (" + label + ")" : ""));
+                }
+            }});
+        }).then(function (res) { return (res && res.data && res.data.text) || ""; });
+    }
+    function extractPdfText(file) {
+        return loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+            function () { return typeof pdfjsLib !== "undefined"; })
+        .then(function () {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            return file.arrayBuffer();
+        }).then(function (buf) { return pdfjsLib.getDocument({ data: buf }).promise; })
+        .then(function (pdf) {
+            let pages = Math.min(pdf.numPages, 10), chain = Promise.resolve(""), texts = [];
+            for (let i = 1; i <= pages; i++) {
+                (function (n) {
+                    chain = chain.then(function () { return pdf.getPage(n); }).then(function (page) {
+                        return page.getTextContent().then(function (tc) {
+                            texts.push(tc.items.map(function (it) { return it.str; }).join(" "));
+                        });
+                    });
+                })(i);
+            }
+            return chain.then(function () {
+                let text = texts.join("\n");
+                if (text.replace(/\s/g, "").length >= 30) return text;
+                // Scanned PDF: no text layer -> render pages and OCR (max 3 pages)
+                uploadStatus("📄 Scanned PDF — reading as photo / স্ক্যান করা PDF, ছবি হিসেবে পড়ছি...");
+                let ocrPages = Math.min(pdf.numPages, 3), ochain = Promise.resolve(""), out = [];
+                for (let i = 1; i <= ocrPages; i++) {
+                    (function (n) {
+                        ochain = ochain.then(function () { return pdf.getPage(n); }).then(function (page) {
+                            let vp = page.getViewport({ scale: 2 });
+                            let canvas = document.createElement("canvas");
+                            canvas.width = vp.width; canvas.height = vp.height;
+                            return page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise
+                                .then(function () { return ocrImage(canvas, "page " + n); })
+                                .then(function (tx) { out.push(tx); });
+                        });
+                    })(i);
+                }
+                return ochain.then(function () { return out.join("\n"); });
+            });
+        });
+    }
+    function showUploadPreview(parsed, fileName) {
+        let box = document.getElementById("uploadPreview");
+        let btn = document.getElementById("applyUploadBtn");
+        if (!parsed.bar.length && !parsed.glass.length) {
+            parsedUpload = null; box.style.display = "none"; btn.style.display = "none";
+            uploadStatus("❌ No sizes found in this file. / এই ফাইলে কোনো মাপ পাওয়া যায়নি।\n" +
+                "Write sizes like 1510x20 or 1000x2000 x 4 pcs and try again. / মাপ এভাবে লিখুন: 1510x20 অথবা 1000x2000 x 4 pcs");
+            return;
+        }
+        parsedUpload = parsed;
+        let lines = ["📋 Sizes found in " + fileName + " / পাওয়া মাপ (please check / যাচাই করুন):"];
+        parsed.bar.forEach(function (b) { lines.push("🔩 Bar cut: " + b.size + " mm × " + b.pieces + " pcs"); });
+        parsed.glass.forEach(function (g) { lines.push("🪟 Glass: " + g.w + " x " + g.h + " mm × " + g.qty + " pcs"); });
+        if (parsed.thickness) lines.push("Thickness: " + parsed.thickness + " mm");
+        box.innerHTML = lines.map(function (l) { return pdfEsc(l); }).join("<br>");
+        box.style.display = "block"; btn.style.display = "inline-block";
+        uploadStatus("✅ File read. Check the sizes, then press Apply. / ফাইল পড়া হয়েছে। মাপ যাচাই করে Apply চাপুন।");
+    }
+    function handleUploadFile(input) {
+        let file = input.files && input.files[0];
+        if (!file) return;
+        document.getElementById("uploadPreview").style.display = "none";
+        document.getElementById("applyUploadBtn").style.display = "none";
+        let name = file.name || "file", lower = name.toLowerCase();
+        uploadStatus("⏳ Reading file / ফাইল পড়ছি: " + name + " ...");
+        let job;
+        if (lower.endsWith(".pdf") || file.type === "application/pdf") job = extractPdfText(file);
+        else if (/\.(jpe?g|png)$/.test(lower) || /^image\//.test(file.type || "")) job = ocrImage(file, name);
+        else job = file.text();
+        job.then(function (text) { showUploadPreview(parseSizesFromText(text), name); })
+           .catch(function () {
+               uploadStatus("❌ Could not read this file. Check internet (PDF/photo reading needs internet) and try again.\n" +
+                   "ফাইল পড়া যায়নি। ইন্টারনেট আছে কিনা দেখে আবার চেষ্টা করুন (PDF/ছবি পড়তে ইন্টারনেট লাগে)।");
+           });
+    }
+    function applyUploadSizes() {
+        if (!parsedUpload) return;
+        let target = null;
+        if (parsedUpload.bar.length) {
+            if (!Number(document.getElementById("bar").value)) document.getElementById("bar").value = 6000;
+            if (document.getElementById("kerf").value === "") document.getElementById("kerf").value = 3;
+            document.getElementById("cutRows").innerHTML = "";
+            parsedUpload.bar.forEach(function (b) {
+                addRow();
+                let rows = document.querySelectorAll("#cutRows .cut-row");
+                let row = rows[rows.length - 1];
+                row.querySelector(".cut-size").value = b.size;
+                row.querySelector(".cut-pieces").value = b.pieces;
+            });
+            barCalc(true); target = "barSection";
+        }
+        if (parsedUpload.glass.length) {
+            let g0 = parsedUpload.glass[0];
+            document.getElementById("width").value = g0.w;
+            document.getElementById("height").value = g0.h;
+            document.getElementById("qty").value = g0.qty;
+            if (parsedUpload.thickness) document.getElementById("gt").value = String(parsedUpload.thickness);
+            calculate(true);
+            document.getElementById("sheetRows").innerHTML = "";
+            parsedUpload.glass.forEach(function (g) {
+                addSheetRow();
+                let rows = document.querySelectorAll("#sheetRows .sheet-row");
+                let row = rows[rows.length - 1];
+                row.querySelector(".piece-w").value = g.w;
+                row.querySelector(".piece-h").value = g.h;
+                row.querySelector(".piece-qty").value = g.qty;
+            });
+            sheetCalc(true);
+            if (!target) target = "calculator";
+        }
+        uploadStatus("✅ Sizes applied to the calculator. / মাপ ক্যালকুলেটরে বসানো হয়েছে।");
+        let el = document.getElementById(target);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     // Live auto-calculation: typing/changing any field recalculates at once
     // (silently, no alerts). Calculate buttons still work as before.
     // Event delegation also covers dynamically added rows.
