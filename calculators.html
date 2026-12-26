@@ -209,7 +209,7 @@
 <input type="number" id="qty" placeholder="e.g. 5">
 <br><br>
 <button onclick="calculate()">Calculate</button>
-<p id="result" class="calc-result"></p>
+<div id="result" class="calc-result"></div>
 <button class="wa-send" id="glassWaBtn" style="display:none" onclick="sendCalcWhatsApp('glass')">Send result on WhatsApp</button>
 <h2 id="barSection">Aluminium Bar Cutting Calculator</h2>
 <p>Bar length (mm):</p>
@@ -265,7 +265,18 @@
              "Total price: " + price.toFixed(2) + " AED",
              "Weight (one piece): " + kgOne.toFixed(2) + " kg",
              "Total weight: " + kg.toFixed(2) + " kg"];
-        document.getElementById("result").innerText = lines.join("\n");
+        let bigLines = bnLang
+          ? ["মোট ক্ষেত্রফল: <span class=\"big-value\">" + area.toFixed(2) + " m\u00B2 (বর্গমিটার)</span>",
+             "মোট দাম: <span class=\"big-value\">" + price.toFixed(2) + " AED</span>",
+             "মোট ওজন: <span class=\"big-value\">" + kg.toFixed(2) + " kg</span>"]
+          : ["Total area: <span class=\"big-value\">" + area.toFixed(2) + " m\u00B2</span>",
+             "Total price: <span class=\"big-value\">" + price.toFixed(2) + " AED</span>",
+             "Total weight: <span class=\"big-value\">" + kg.toFixed(2) + " kg</span>"];
+        let bigBox = "<div class=\"bar-summary\">" + bigLines.map(function(l){ return "<span class=\"big-line\">" + l + "</span>"; }).join("") + "</div>";
+        let normalLines = bnLang
+          ? "এক পিসের ক্ষেত্রফল: " + areaOne.toFixed(2) + " m\u00B2\nএক পিসের ওজন: " + kgOne.toFixed(2) + " kg"
+          : "Area (one piece): " + areaOne.toFixed(2) + " m\u00B2\nWeight (one piece): " + kgOne.toFixed(2) + " kg";
+        document.getElementById("result").innerHTML = bigBox + normalLines;
         lastGlassResult = "Glass Price & Weight Calculator\nSize: " + w + " x " + h + " mm, Thickness: " + t + " mm, Quantity: " + qty + ", Rate: " + rate + " AED/sqm\n" + lines.join("\n");
         document.getElementById("glassWaBtn").style.display = "inline-block";
     }
