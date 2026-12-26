@@ -197,7 +197,7 @@
 <button onclick="calculate()">Calculate</button>
 <p id="result" class="calc-result"></p>
 <button class="wa-send" id="glassWaBtn" style="display:none" onclick="sendCalcWhatsApp('glass')">Send result on WhatsApp</button>
-<h2 id="bar">Bar Cutting Calculator</h2>
+<h2 id="barSection">Bar Cutting Calculator</h2>
 <p>Bar length (mm):</p>
 <input type="number" id="bar" placeholder="e.g. 6000">
 <p>Kerf (mm):</p>
@@ -373,6 +373,47 @@ function toggleDark() {
   applyTheme();
 }
 applyTheme();
+</script>
+
+<script>
+// Enter key navigation: Enter moves to the next field below; on the last
+// field Enter runs Calculate / Send. Shift+Enter still makes a new line
+// in the message box. Works for dynamically added bar-cutting rows too.
+(function () {
+  function groupFor(el) {
+    if (el.closest(".quote-form")) {
+      return {
+        fields: Array.from(document.querySelectorAll(".quote-form input, .quote-form select, .quote-form textarea")),
+        action: window.sendQuote
+      };
+    }
+    var glass = ["width", "height", "rate", "qty"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (glass.indexOf(el) !== -1) return { fields: glass, action: window.calculate };
+    var barFields = [document.getElementById("bar"), document.getElementById("kerf")]
+      .concat(Array.from(document.querySelectorAll("#cutRows .cut-size, #cutRows .cut-pieces")))
+      .filter(Boolean);
+    if (barFields.indexOf(el) !== -1) return { fields: barFields, action: window.barCalc };
+    var weight = ["gw", "gh", "gt"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (weight.indexOf(el) !== -1) return { fields: weight, action: window.weightCalc };
+    return null;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.shiftKey) return;
+    var el = e.target;
+    if (!el.matches || !el.matches("input, select, textarea")) return;
+    var group = groupFor(el);
+    if (!group) return;
+    e.preventDefault();
+    var i = group.fields.indexOf(el);
+    if (i !== -1 && i < group.fields.length - 1) {
+      var next = group.fields[i + 1];
+      next.focus();
+      if (next.select) { try { next.select(); } catch (err) {} }
+    } else if (group.action) {
+      group.action();
+    }
+  });
+})();
 </script>
 </body>
 </html>
