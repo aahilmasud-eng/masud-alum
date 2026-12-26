@@ -84,6 +84,57 @@
         .service { background: linear-gradient(180deg,#ffffff,#eef4fa); border: 1px solid #d7e5f2; border-radius: 16px; box-shadow: 0 8px 20px rgba(11,61,102,.18); overflow: hidden; transition: transform .25s, box-shadow .25s; }
         .service:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(11,61,102,.28); }
         .service img { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; filter: saturate(1.15) contrast(1.05); }
+        
+        .banner {
+            width: 100%;
+            max-width: 1100px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+            margin: 10px auto;
+        }
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .gallery figure {
+            background-color: white;
+            width: 220px;
+            margin: 0;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px gray;
+        }
+        .gallery img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            max-width: 100%;
+        }
+        .gallery figcaption {
+            padding: 8px 0 2px;
+            font-weight: bold;
+            color: #0b3d66;
+        }
+        .wa-float {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            background-color: #25d366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 4px 12px gray;
+            z-index: 999;
+        }
+        .wa-float:hover { color: white; background-color: #1eb85a; }
         </style>
     </head>
 <body>
@@ -111,9 +162,9 @@
 
 <script>
 let lang = localStorage.getItem("lang") || "en";
-const bn = {"Services": "সার্ভিস", "Catalog": "ক্যাটালগ", "Calculators": "ক্যালকুলেটর", "Contact": "যোগাযোগ", "Home": "হোম", "Quality, Design & Trust": "মান, ডিজাইন ও বিশ্বাস", "All Kinds of Aluminium & Glass Works in the UAE": "UAE-তে সব ধরনের অ্যালুমিনিয়াম ও গ্লাসের কাজ", "Experienced with Technal, Gutmann, Schüco, Alumil, Brital & Gulf systems": "Technal, Gutmann, Schüco, Alumil, Brital ও Gulf সিস্টেমে অভিজ্ঞ", "Founded by Masud — Aluminium Specialist since 2010": "প্রতিষ্ঠাতা মাসুদ — ২০১০ সাল থেকে অ্যালুমিনিয়াম বিশেষজ্ঞ", "Our Services": "আমাদের সার্ভিস", "We design your house to be modern, luxurious, elegant and beautiful, with premium aluminium and glass": "আমরা আপনার বাড়িকে প্রিমিয়াম অ্যালুমিনিয়াম ও গ্লাস দিয়ে আধুনিক, বিলাসবহুল, মার্জিত ও সুন্দর করে ডিজাইন করি", "My Facebook Page": "আমার ফেসবুক পেজ", "Contact Us": "যোগাযোগ করুন", "Why Choose Us?": "কেন আমাদের বেছে নেবেন?", "Working in the UAE since 2010": "২০১০ সাল থেকে UAE-তে কাজ করছি", "We are experienced with Technal, Schüco, Alumil, Gutmann, Brital and Gulf systems.": "আমরা Technal, Schüco, Alumil, Gutmann, Brital ও Gulf সিস্টেমে অভিজ্ঞ।", "We use premium materials, give our best in every job, and always deliver your work on time.": "আমরা প্রিমিয়াম মাল ব্যবহার করি, প্রতিটা কাজে সেরাটা দিই, আর সবসময় সময়মতো কাজ পৌঁছে দিই।", "Message on WhatsApp": "WhatsApp-এ মেসেজ করুন", "The Perfect Place for Aluminium & Glass Solutions": "অ্যালুমিনিয়াম ও গ্লাস সমাধানের সেরা জায়গা", "All kinds of aluminium and glass works": "সব ধরনের অ্যালুমিনিয়াম ও গ্লাসের কাজ", "Sliding Doors & Windows": "স্লাইডিং দরজা ও জানালা", "Smooth, strong sliding systems for homes and offices.": "বাড়ি ও অফিসের জন্য মসৃণ, মজবুত স্লাইডিং সিস্টেম।", "Casement Windows & Doors": "কেসমেন্ট জানালা ও দরজা", "Classic opening windows and doors with perfect finishing.": "নিখুঁত ফিনিশিংসহ ক্লাসিক খোলা জানালা ও দরজা।", "Folding Doors": "ফোল্ডিং দরজা", "Brital folding systems for wide, open spaces.": "বড় খোলা জায়গার জন্য Brital ফোল্ডিং সিস্টেম।", "Shower Enclosures": "শাওয়ার এনক্লোজার", "Elegant glass shower enclosures with premium fittings.": "প্রিমিয়াম ফিটিংসসহ মার্জিত গ্লাসের শাওয়ার ঘের।", "Glass Partitions & Mirrors": "গ্লাস পার্টিশন ও আয়না", "Office glass partitions and custom mirrors.": "অফিসের গ্লাস পার্টিশন ও কাস্টম আয়না।", "Curtain Walls & Facades": "কার্টেন ওয়াল ও ফ্যাসাড", "Modern glass facades for buildings.": "বিল্ডিংয়ের জন্য আধুনিক গ্লাসের ফ্যাসাড।", "Sliding Door Systems": "স্লাইডিং দরজা সিস্টেম", "Premium sliding systems — smooth, strong and elegant.": "প্রিমিয়াম স্লাইডিং সিস্টেম — মসৃণ, মজবুত ও মার্জিত।", "Casement Systems": "কেসমেন্ট সিস্টেম", "Opening windows and doors with perfect sealing.": "নিখুঁত সিলিংসহ খোলা জানালা ও দরজা।", "Folding Door Systems": "ফোল্ডিং দরজা সিস্টেম", "Brital folding systems for wide openings.": "বড় খোলা জায়গার জন্য Brital ফোল্ডিং সিস্টেম।", "10 mm glass, black fittings, luxury finish.": "১০ মিমি গ্লাস, কালো ফিটিংস, বিলাসবহুল ফিনিশ।", "Glass Partitions": "গ্লাস পার্টিশন", "Office and home glass partitions.": "অফিস ও বাড়ির গ্লাস পার্টিশন।", "Curtain Wall Systems": "কার্টেন ওয়াল সিস্টেম", "Aluminium Profiles": "অ্যালুমিনিয়াম প্রোফাইল", "Technal, Schüco, Alumil, Gutmann, Brital & Gulf profiles.": "Technal, Schüco, Alumil, Gutmann, Brital ও Gulf প্রোফাইল।", "Glass & Mirrors": "গ্লাস ও আয়না", "Clear, tinted, tempered glass and custom mirrors.": "পরিষ্কার, রঙিন, টেম্পার্ড গ্লাস ও কাস্টম আয়না।", "Accessories & Hardware": "অ্যাক্সেসরিজ ও হার্ডওয়্যার", "Locks, rollers, handles, hinges and fittings.": "লক, রোলার, হ্যান্ডেল, হিঞ্জ ও ফিটিংস।", "Ask for Catalog on WhatsApp": "WhatsApp-এ ক্যাটালগ চান", "Glass Calculator": "গ্লাসের হিসাব", "Width (mm):": "চওড়া (মিমি):", "Height (mm):": "উচ্চতা (মিমি):", "Price per square metre (AED):": "প্রতি বর্গমিটারের দাম (AED):", "How many pieces?": "কয় পিস?", "Calculate": "হিসাব করুন", "Bar Cutting Calculator": "বার কাটিং হিসাব", "Bar length (mm):": "বারের লম্বা (মিমি):", "Cut size (mm):": "কাটের মাপ (মিমি):", "Total pieces needed": "মোট কয় পিস লাগবে", "Kerf (mm):": "কের্ফ (মিমি):", "Glass Weight": "গ্লাসের ওজন", "Thickness (mm):": "পুরুত্ব (মিমি):", "Calculate Weight": "ওজন হিসাব করুন"};
+const bn = {"Our Work": "আমাদের কাজ", "Sliding Door": "স্লাইডিং দরজা", "Casement Window": "কেসমেন্ট জানালা", "Folding Door": "ফোল্ডিং দরজা", "Shower Enclosure": "শাওয়ার এনক্লোজার", "Glass Partition": "গ্লাস পার্টিশন", "Curtain Wall": "কার্টেন ওয়াল", "Hardware": "হার্ডওয়্যার", "Services": "সার্ভিস", "Catalog": "ক্যাটালগ", "Calculators": "ক্যালকুলেটর", "Contact": "যোগাযোগ", "Home": "হোম", "Quality, Design & Trust": "মান, ডিজাইন ও বিশ্বাস", "All Kinds of Aluminium & Glass Works in the UAE": "UAE-তে সব ধরনের অ্যালুমিনিয়াম ও গ্লাসের কাজ", "Experienced with Technal, Gutmann, Schüco, Alumil, Brital & Gulf systems": "Technal, Gutmann, Schüco, Alumil, Brital ও Gulf সিস্টেমে অভিজ্ঞ", "Founded by Masud — Aluminium Specialist since 2010": "প্রতিষ্ঠাতা মাসুদ — ২০১০ সাল থেকে অ্যালুমিনিয়াম বিশেষজ্ঞ", "Our Services": "আমাদের সার্ভিস", "We design your house to be modern, luxurious, elegant and beautiful, with premium aluminium and glass": "আমরা আপনার বাড়িকে প্রিমিয়াম অ্যালুমিনিয়াম ও গ্লাস দিয়ে আধুনিক, বিলাসবহুল, মার্জিত ও সুন্দর করে ডিজাইন করি", "My Facebook Page": "আমার ফেসবুক পেজ", "Contact Us": "যোগাযোগ করুন", "Why Choose Us?": "কেন আমাদের বেছে নেবেন?", "Working in the UAE since 2010": "২০১০ সাল থেকে UAE-তে কাজ করছি", "We are experienced with Technal, Schüco, Alumil, Gutmann, Brital and Gulf systems.": "আমরা Technal, Schüco, Alumil, Gutmann, Brital ও Gulf সিস্টেমে অভিজ্ঞ।", "We use premium materials, give our best in every job, and always deliver your work on time.": "আমরা প্রিমিয়াম মাল ব্যবহার করি, প্রতিটা কাজে সেরাটা দিই, আর সবসময় সময়মতো কাজ পৌঁছে দিই।", "Message on WhatsApp": "WhatsApp-এ মেসেজ করুন", "The Perfect Place for Aluminium & Glass Solutions": "অ্যালুমিনিয়াম ও গ্লাস সমাধানের সেরা জায়গা", "All kinds of aluminium and glass works": "সব ধরনের অ্যালুমিনিয়াম ও গ্লাসের কাজ", "Sliding Doors & Windows": "স্লাইডিং দরজা ও জানালা", "Smooth, strong sliding systems for homes and offices.": "বাড়ি ও অফিসের জন্য মসৃণ, মজবুত স্লাইডিং সিস্টেম।", "Casement Windows & Doors": "কেসমেন্ট জানালা ও দরজা", "Classic opening windows and doors with perfect finishing.": "নিখুঁত ফিনিশিংসহ ক্লাসিক খোলা জানালা ও দরজা।", "Folding Doors": "ফোল্ডিং দরজা", "Brital folding systems for wide, open spaces.": "বড় খোলা জায়গার জন্য Brital ফোল্ডিং সিস্টেম।", "Shower Enclosures": "শাওয়ার এনক্লোজার", "Elegant glass shower enclosures with premium fittings.": "প্রিমিয়াম ফিটিংসসহ মার্জিত গ্লাসের শাওয়ার ঘের।", "Glass Partitions & Mirrors": "গ্লাস পার্টিশন ও আয়না", "Office glass partitions and custom mirrors.": "অফিসের গ্লাস পার্টিশন ও কাস্টম আয়না।", "Curtain Walls & Facades": "কার্টেন ওয়াল ও ফ্যাসাড", "Modern glass facades for buildings.": "বিল্ডিংয়ের জন্য আধুনিক গ্লাসের ফ্যাসাড।", "Sliding Door Systems": "স্লাইডিং দরজা সিস্টেম", "Premium sliding systems — smooth, strong and elegant.": "প্রিমিয়াম স্লাইডিং সিস্টেম — মসৃণ, মজবুত ও মার্জিত।", "Casement Systems": "কেসমেন্ট সিস্টেম", "Opening windows and doors with perfect sealing.": "নিখুঁত সিলিংসহ খোলা জানালা ও দরজা।", "Folding Door Systems": "ফোল্ডিং দরজা সিস্টেম", "Brital folding systems for wide openings.": "বড় খোলা জায়গার জন্য Brital ফোল্ডিং সিস্টেম।", "10 mm glass, black fittings, luxury finish.": "১০ মিমি গ্লাস, কালো ফিটিংস, বিলাসবহুল ফিনিশ।", "Glass Partitions": "গ্লাস পার্টিশন", "Office and home glass partitions.": "অফিস ও বাড়ির গ্লাস পার্টিশন।", "Curtain Wall Systems": "কার্টেন ওয়াল সিস্টেম", "Aluminium Profiles": "অ্যালুমিনিয়াম প্রোফাইল", "Technal, Schüco, Alumil, Gutmann, Brital & Gulf profiles.": "Technal, Schüco, Alumil, Gutmann, Brital ও Gulf প্রোফাইল।", "Glass & Mirrors": "গ্লাস ও আয়না", "Clear, tinted, tempered glass and custom mirrors.": "পরিষ্কার, রঙিন, টেম্পার্ড গ্লাস ও কাস্টম আয়না।", "Accessories & Hardware": "অ্যাক্সেসরিজ ও হার্ডওয়্যার", "Locks, rollers, handles, hinges and fittings.": "লক, রোলার, হ্যান্ডেল, হিঞ্জ ও ফিটিংস।", "Ask for Catalog on WhatsApp": "WhatsApp-এ ক্যাটালগ চান", "Glass Calculator": "গ্লাসের হিসাব", "Width (mm):": "চওড়া (মিমি):", "Height (mm):": "উচ্চতা (মিমি):", "Price per square metre (AED):": "প্রতি বর্গমিটারের দাম (AED):", "How many pieces?": "কয় পিস?", "Calculate": "হিসাব করুন", "Bar Cutting Calculator": "বার কাটিং হিসাব", "Bar length (mm):": "বারের লম্বা (মিমি):", "Cut size (mm):": "কাটের মাপ (মিমি):", "Total pieces needed": "মোট কয় পিস লাগবে", "Kerf (mm):": "কের্ফ (মিমি):", "Glass Weight": "গ্লাসের ওজন", "Thickness (mm):": "পুরুত্ব (মিমি):", "Calculate Weight": "ওজন হিসাব করুন"};
 function applyLang() {
-  document.querySelectorAll("h1,h2,h3,p,a,button,li,th,td").forEach(function(el) {
+  document.querySelectorAll("h1,h2,h3,p,a,button,li,th,td,figcaption").forEach(function(el) {
     if (el.children.length > 0) return;
     if (!el.dataset.en) el.dataset.en = el.innerText.trim();
     let en = el.dataset.en;
@@ -128,5 +179,6 @@ function changeLang() {
 }
 applyLang();
 </script>
+<a class="wa-float" href="https://wa.me/971563808327?text=Hello,%20please%20send%20me%20your%20catalog" target="_blank">💬 WhatsApp</a>
 </body>
 </html>
